@@ -22,6 +22,10 @@
         </activity>
 
         <activity
+            android:name=".ui.activities.IntroActivity"
+            android:label="Welcome" />
+
+        <activity
             android:name=".ui.activities.AddContributionActivity"
             android:label="Add Contribution"
             android:parentActivityName=".ui.activities.MainActivity" />

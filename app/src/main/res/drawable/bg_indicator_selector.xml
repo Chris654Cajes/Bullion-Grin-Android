@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Selected state: Solid Orange Circle -->
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:width="12dp" android:height="12dp" android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="@color/orange_primary" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- Unselected state: Muted Gray Circle -->
+    <item>
+        <layer-list>
+            <item android:width="12dp" android:height="12dp" android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="@color/border_subtle" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

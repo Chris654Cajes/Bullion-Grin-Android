@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/bg_void"
     android:fillViewport="true"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.SettingsActivity">
 
     <LinearLayout
@@ -64,7 +65,7 @@
                     android:layout_marginTop="12dp"
                     android:hint="@string/select_currency">
 
-                    <AutoCompleteTextView
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/actvCurrency"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

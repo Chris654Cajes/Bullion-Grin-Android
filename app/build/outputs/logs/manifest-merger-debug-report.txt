@@ -1,20 +1,20 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:44:9-52:20
+INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:48:9-56:20
 	android:grantUriPermissions
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:48:13-47
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:52:13-47
 	android:authorities
 		INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:46:13-64
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:50:13-64
 	android:exported
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:47:13-37
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:51:13-37
 	android:name
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:45:13-62
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:49:13-62
 manifest
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-56:12
-INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-56:12
-INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-56:12
-INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-56:12
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-60:12
+INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-60:12
+INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-60:12
+INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:2:1-60:12
 MERGED from [androidx.databinding:viewbinding:8.4.0] D:\.gradle\caches\transforms-4\5e5ece03fa431a66b9a0402ce306fb64\transformed\viewbinding-8.4.0\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.material:material:1.11.0] D:\.gradle\caches\transforms-4\9283c9697034488c31c58f390f39436d\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] D:\.gradle\caches\transforms-4\3466e890688b3c34db427228573ee10a\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
@@ -85,8 +85,8 @@ ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidM
 	android:name
 		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:5:22-74
 application
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:7:5-54:19
-INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:7:5-54:19
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:7:5-58:19
+INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:7:5-58:19
 MERGED from [com.google.android.material:material:1.11.0] D:\.gradle\caches\transforms-4\9283c9697034488c31c58f390f39436d\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] D:\.gradle\caches\transforms-4\9283c9697034488c31c58f390f39436d\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] D:\.gradle\caches\transforms-4\3466e890688b3c34db427228573ee10a\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -139,44 +139,50 @@ category#android.intent.category.LAUNCHER
 ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:20:17-77
 	android:name
 		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:20:27-74
+activity#com.bulliongrin.app.ui.activities.IntroActivity
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:24:9-26:39
+	android:label
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:26:13-36
+	android:name
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:25:13-56
 activity#com.bulliongrin.app.ui.activities.AddContributionActivity
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:24:9-27:72
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:28:9-31:72
 	android:parentActivityName
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:27:13-69
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:31:13-69
 	android:label
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:26:13-45
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:30:13-45
 	android:name
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:25:13-66
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:29:13-66
 activity#com.bulliongrin.app.ui.activities.RecordsActivity
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:29:9-32:72
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:33:9-36:72
 	android:parentActivityName
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:32:13-69
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:36:13-69
 	android:label
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:31:13-42
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:35:13-42
 	android:name
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:30:13-58
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:34:13-58
 activity#com.bulliongrin.app.ui.activities.SettingsActivity
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:34:9-37:72
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:38:9-41:72
 	android:parentActivityName
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:37:13-69
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:41:13-69
 	android:label
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:36:13-37
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:40:13-37
 	android:name
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:35:13-59
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:39:13-59
 activity#com.bulliongrin.app.ui.activities.AchievementsActivity
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:39:9-42:72
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:43:9-46:72
 	android:parentActivityName
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:42:13-69
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:46:13-69
 	android:label
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:41:13-41
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:45:13-41
 	android:name
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:40:13-63
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:44:13-63
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:49:13-51:54
+ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:53:13-55:54
 	android:resource
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:51:17-51
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:55:17-51
 	android:name
-		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:50:17-67
+		ADDED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml:54:17-67
 uses-sdk
 INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from D:\Android Studio Projects\Bullion-Grin-Android\app\src\main\AndroidManifest.xml

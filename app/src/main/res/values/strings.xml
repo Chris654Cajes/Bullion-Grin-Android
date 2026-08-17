@@ -73,4 +73,17 @@
     <string name="apply">APPLY</string>
     <string name="date_filter_active_none">No date filter applied</string>
     <string name="date_filter_active_format">Filtered: %1$s</string>
+
+    <!-- Intro / Tutorial -->
+    <string name="intro_title_1">Welcome to Bullion Grin</string>
+    <string name="intro_desc_1">Your journey to financial mastery starts here. Track your savings and watch your wealth grow.</string>
+    <string name="intro_title_2">Level Up Your Savings</string>
+    <string name="intro_desc_2">Earn XP for every deposit. Unlock ranks and achievements as you build your vault.</string>
+    <string name="intro_title_3">Daily Quests</string>
+    <string name="intro_desc_3">Complete quests to accelerate your progress. Stay consistent and keep your streak alive!</string>
+    <string name="intro_title_4">Vault Records</string>
+    <string name="intro_desc_4">Analyze your saving habits with detailed records and filtering options.</string>
+    <string name="get_started">GET STARTED</string>
+    <string name="next">NEXT</string>
+    <string name="skip">SKIP</string>
 </resources>

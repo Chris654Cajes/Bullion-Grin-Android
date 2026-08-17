@@ -4,7 +4,6 @@ package com.bulliongrin.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -15,6 +14,7 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.bulliongrin.app.R;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import java.lang.NullPointerException;
@@ -26,7 +26,7 @@ public final class ActivityAddContributionBinding implements ViewBinding {
   private final NestedScrollView rootView;
 
   @NonNull
-  public final AutoCompleteTextView actvFrequency;
+  public final MaterialAutoCompleteTextView actvFrequency;
 
   @NonNull
   public final ImageButton btnBack;
@@ -56,7 +56,7 @@ public final class ActivityAddContributionBinding implements ViewBinding {
   public final TextView tvTitle;
 
   private ActivityAddContributionBinding(@NonNull NestedScrollView rootView,
-      @NonNull AutoCompleteTextView actvFrequency, @NonNull ImageButton btnBack,
+      @NonNull MaterialAutoCompleteTextView actvFrequency, @NonNull ImageButton btnBack,
       @NonNull Button btnSave, @NonNull MaterialCardView cardInput,
       @NonNull TextInputEditText etAmount, @NonNull TextInputEditText etNote,
       @NonNull TextInputLayout tilAmount, @NonNull TextInputLayout tilFrequency,
@@ -102,7 +102,7 @@ public final class ActivityAddContributionBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.actvFrequency;
-      AutoCompleteTextView actvFrequency = ViewBindings.findChildViewById(rootView, id);
+      MaterialAutoCompleteTextView actvFrequency = ViewBindings.findChildViewById(rootView, id);
       if (actvFrequency == null) {
         break missingId;
       }

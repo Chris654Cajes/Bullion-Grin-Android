@@ -4,7 +4,6 @@ package com.bulliongrin.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -17,6 +16,7 @@ import com.bulliongrin.app.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -27,7 +27,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
   private final NestedScrollView rootView;
 
   @NonNull
-  public final AutoCompleteTextView actvCurrency;
+  public final MaterialAutoCompleteTextView actvCurrency;
 
   @NonNull
   public final ImageButton btnBack;
@@ -72,7 +72,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView tvAbout;
 
   private ActivitySettingsBinding(@NonNull NestedScrollView rootView,
-      @NonNull AutoCompleteTextView actvCurrency, @NonNull ImageButton btnBack,
+      @NonNull MaterialAutoCompleteTextView actvCurrency, @NonNull ImageButton btnBack,
       @NonNull Button btnGenerateReport, @NonNull MaterialButton btnNotificationTime,
       @NonNull MaterialCardView cardCurrency, @NonNull MaterialCardView cardExport,
       @NonNull MaterialCardView cardReminders, @NonNull MaterialCardView cardReports,
@@ -126,7 +126,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.actvCurrency;
-      AutoCompleteTextView actvCurrency = ViewBindings.findChildViewById(rootView, id);
+      MaterialAutoCompleteTextView actvCurrency = ViewBindings.findChildViewById(rootView, id);
       if (actvCurrency == null) {
         break missingId;
       }

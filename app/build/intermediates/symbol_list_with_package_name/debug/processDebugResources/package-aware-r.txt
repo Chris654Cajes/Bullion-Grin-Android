@@ -3026,6 +3026,7 @@ drawable bg_chip_small
 drawable bg_game_panel
 drawable bg_game_panel_bright
 drawable bg_gold_gradient
+drawable bg_indicator_selector
 drawable bg_input_game
 drawable bg_level_badge
 drawable bg_modal_panel
@@ -3068,6 +3069,7 @@ drawable ic_crown
 drawable ic_download
 drawable ic_flame
 drawable ic_gem
+drawable ic_intro_help
 drawable ic_keyboard_black_24dp
 drawable ic_lock
 drawable ic_m3_chip_check
@@ -3267,11 +3269,13 @@ id btnCloseCalendar
 id btnDateFilter
 id btnDismiss
 id btnGenerateReport
+id btnNext
 id btnNextMonth
 id btnNotificationTime
 id btnPrevMonth
 id btnSave
 id btnSettings
+id btnSkip
 id btnViewRecords
 id buttonPanel
 id cache_measures
@@ -3432,6 +3436,7 @@ id item_touch_helper_previous_elevation
 id ivBadge
 id ivBadgeBg
 id ivBadgeIcon
+id ivIntroImage
 id ivLock
 id ivQuestIcon
 id jumpToEnd
@@ -3439,6 +3444,7 @@ id jumpToStart
 id labelTotal
 id labeled
 id layout
+id layoutBottom
 id layoutGamification
 id layoutQuests
 id left
@@ -3645,6 +3651,7 @@ id switchSummaryDaily
 id switchSummaryMonthly
 id switchSummaryWeekly
 id switchSummaryYearly
+id tabIndicator
 id tabMode
 id tag_accessibility_actions
 id tag_accessibility_clickable_spans
@@ -3704,6 +3711,8 @@ id tvBadgeTitle
 id tvDate
 id tvEmpty
 id tvFrequency
+id tvIntroDesc
+id tvIntroTitle
 id tvLevelLabel
 id tvLevelUpTitle
 id tvMonthYear
@@ -3728,6 +3737,7 @@ id up
 id useLogo
 id vertical_only
 id viewIndicator
+id viewPager
 id view_offset_helper
 id view_transition
 id view_tree_lifecycle_owner
@@ -3861,6 +3871,7 @@ layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_achievements
 layout activity_add_contribution
+layout activity_intro
 layout activity_main
 layout activity_records
 layout activity_settings
@@ -3886,6 +3897,8 @@ layout dialog_report_options
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
 layout item_achievement
+layout item_dropdown
+layout item_intro_page
 layout item_quest
 layout item_record
 layout m3_alert_dialog
@@ -4031,8 +4044,17 @@ string general
 string generate_report
 string generate_report_subtitle
 string generate_report_title
+string get_started
 string hide_bottom_view_on_scroll_behavior
 string icon_content_description
+string intro_desc_1
+string intro_desc_2
+string intro_desc_3
+string intro_desc_4
+string intro_title_1
+string intro_title_2
+string intro_title_3
+string intro_title_4
 string item_view_role_description
 string keep_grinding
 string level_format
@@ -4141,6 +4163,7 @@ string mtrl_switch_track_path
 string mtrl_timepicker_cancel
 string mtrl_timepicker_confirm
 string new_deposit
+string next
 string no_date_selected
 string notifications
 string optional_note
@@ -4170,6 +4193,7 @@ string settings
 string side_sheet_accessibility_pane_title
 string side_sheet_behavior
 string single_date
+string skip
 string status_bar_notification_info_overflow
 string streak_format
 string streak_label

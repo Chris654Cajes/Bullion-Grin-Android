@@ -9,6 +9,7 @@ import android.widget.CompoundButton
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.bulliongrin.app.databinding.ActivitySettingsBinding
+import com.bulliongrin.app.R
 import com.bulliongrin.app.ui.dialogs.ReportOptionsDialog
 import com.bulliongrin.app.utils.CurrencyUtils
 import com.bulliongrin.app.utils.NotificationHelper
@@ -47,7 +48,7 @@ class SettingsActivity : AppCompatActivity() {
         val currencies = CurrencyUtils.getAllCurrencies()
         val adapter = ArrayAdapter(
             this,
-            android.R.layout.simple_list_item_1,
+            R.layout.item_dropdown,
             currencies.map { it.second },
         )
         binding.actvCurrency.setAdapter(adapter)

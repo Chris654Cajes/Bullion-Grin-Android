@@ -13,6 +13,7 @@ import com.bulliongrin.app.gamification.LevelUtils
 import com.bulliongrin.app.gamification.QuestEngine
 import com.bulliongrin.app.ui.dialogs.LevelUpDialog
 import com.bulliongrin.app.utils.CurrencyUtils
+import com.bulliongrin.app.utils.PrefsUtils
 import com.bulliongrin.app.viewmodel.SavingsViewModel
 
 class MainActivity : AppCompatActivity() {
@@ -22,6 +23,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        if (PrefsUtils.isFirstRun(this)) {
+            startActivity(Intent(this, IntroActivity::class.java))
+            finish()
+            return
+        }
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

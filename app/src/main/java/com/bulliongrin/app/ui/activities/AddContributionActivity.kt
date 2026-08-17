@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.bulliongrin.app.databinding.ActivityAddContributionBinding
+import com.bulliongrin.app.R
 import com.bulliongrin.app.viewmodel.SavingsViewModel
 
 class AddContributionActivity : AppCompatActivity() {
@@ -24,7 +25,7 @@ class AddContributionActivity : AppCompatActivity() {
 
     private fun setupDropdown() {
         val frequencies = arrayOf("Daily", "Weekly", "Monthly", "Quarterly", "Annually")
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, frequencies)
+        val adapter = ArrayAdapter(this, R.layout.item_dropdown, frequencies)
         binding.actvFrequency.setAdapter(adapter)
     }
 
