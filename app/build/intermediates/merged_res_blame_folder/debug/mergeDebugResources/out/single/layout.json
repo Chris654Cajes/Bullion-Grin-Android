@@ -4,19 +4,55 @@
         "source": "com.bulliongrin.app-main-47:/layout/activity_records.xml"
     },
     {
-        "merged": "com.bulliongrin.app-mergeDebugResources-44:/layout/activity_settings.xml",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_settings.xml"
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\dialog_report_options.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\dialog_report_options.xml"
     },
     {
-        "merged": "com.bulliongrin.app-mergeDebugResources-44:/layout/item_record.xml",
-        "source": "com.bulliongrin.app-main-47:/layout/item_record.xml"
+        "merged": "com.bulliongrin.app-mergeDebugResources-44:/layout/dialog_game_calendar.xml",
+        "source": "com.bulliongrin.app-main-47:/layout/dialog_game_calendar.xml"
     },
     {
-        "merged": "com.bulliongrin.app-mergeDebugResources-44:/layout/activity_add_contribution.xml",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_add_contribution.xml"
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\dialog_game_calendar.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\dialog_game_calendar.xml"
     },
     {
-        "merged": "com.bulliongrin.app-mergeDebugResources-44:/layout/activity_main.xml",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_main.xml"
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\activity_add_contribution.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_add_contribution.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\item_record.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_record.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\activity_main.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\item_achievement.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_achievement.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\activity_settings.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\activity_records.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_records.xml"
+    },
+    {
+        "merged": "com.bulliongrin.app-mergeDebugResources-44:/layout/dialog_report_options.xml",
+        "source": "com.bulliongrin.app-main-47:/layout/dialog_report_options.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\dialog_level_up.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\dialog_level_up.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\item_quest.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_quest.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-mergeDebugResources-44:\\layout\\activity_achievements.xml",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_achievements.xml"
     }
 ]

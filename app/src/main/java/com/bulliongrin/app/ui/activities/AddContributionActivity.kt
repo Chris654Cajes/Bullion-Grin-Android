@@ -29,6 +29,7 @@ class AddContributionActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        binding.btnBack.setOnClickListener { finish() }
         binding.btnSave.setOnClickListener {
             saveContribution()
         }

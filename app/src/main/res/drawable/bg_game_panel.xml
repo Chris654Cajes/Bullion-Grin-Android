@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark HUD panel with a glowing golden-orange border, video-game style -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/orange_deep" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item android:top="1.5dp" android:bottom="1.5dp" android:left="1.5dp" android:right="1.5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface_panel" />
+            <corners android:radius="19dp" />
+        </shape>
+    </item>
+</layer-list>

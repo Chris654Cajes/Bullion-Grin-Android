@@ -5,6 +5,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +26,12 @@ public final class ActivityRecordsBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
+  public final ImageButton btnBack;
+
+  @NonNull
+  public final ImageButton btnDateFilter;
+
+  @NonNull
   public final ChipGroup cgFilters;
 
   @NonNull
@@ -39,31 +47,39 @@ public final class ActivityRecordsBinding implements ViewBinding {
   public final Chip chipWeekly;
 
   @NonNull
+  public final LinearLayout headerRow;
+
+  @NonNull
   public final HorizontalScrollView hsvFilters;
 
   @NonNull
   public final RecyclerView rvRecords;
 
   @NonNull
-  public final TextView tvEmpty;
+  public final TextView tvActiveDateFilter;
 
   @NonNull
-  public final TextView tvTitle;
+  public final TextView tvEmpty;
 
-  private ActivityRecordsBinding(@NonNull ConstraintLayout rootView, @NonNull ChipGroup cgFilters,
-      @NonNull Chip chipAll, @NonNull Chip chipDaily, @NonNull Chip chipMonthly,
-      @NonNull Chip chipWeekly, @NonNull HorizontalScrollView hsvFilters,
-      @NonNull RecyclerView rvRecords, @NonNull TextView tvEmpty, @NonNull TextView tvTitle) {
+  private ActivityRecordsBinding(@NonNull ConstraintLayout rootView, @NonNull ImageButton btnBack,
+      @NonNull ImageButton btnDateFilter, @NonNull ChipGroup cgFilters, @NonNull Chip chipAll,
+      @NonNull Chip chipDaily, @NonNull Chip chipMonthly, @NonNull Chip chipWeekly,
+      @NonNull LinearLayout headerRow, @NonNull HorizontalScrollView hsvFilters,
+      @NonNull RecyclerView rvRecords, @NonNull TextView tvActiveDateFilter,
+      @NonNull TextView tvEmpty) {
     this.rootView = rootView;
+    this.btnBack = btnBack;
+    this.btnDateFilter = btnDateFilter;
     this.cgFilters = cgFilters;
     this.chipAll = chipAll;
     this.chipDaily = chipDaily;
     this.chipMonthly = chipMonthly;
     this.chipWeekly = chipWeekly;
+    this.headerRow = headerRow;
     this.hsvFilters = hsvFilters;
     this.rvRecords = rvRecords;
+    this.tvActiveDateFilter = tvActiveDateFilter;
     this.tvEmpty = tvEmpty;
-    this.tvTitle = tvTitle;
   }
 
   @Override
@@ -93,6 +109,18 @@ public final class ActivityRecordsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnBack;
+      ImageButton btnBack = ViewBindings.findChildViewById(rootView, id);
+      if (btnBack == null) {
+        break missingId;
+      }
+
+      id = R.id.btnDateFilter;
+      ImageButton btnDateFilter = ViewBindings.findChildViewById(rootView, id);
+      if (btnDateFilter == null) {
+        break missingId;
+      }
+
       id = R.id.cgFilters;
       ChipGroup cgFilters = ViewBindings.findChildViewById(rootView, id);
       if (cgFilters == null) {
@@ -123,6 +151,12 @@ public final class ActivityRecordsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.headerRow;
+      LinearLayout headerRow = ViewBindings.findChildViewById(rootView, id);
+      if (headerRow == null) {
+        break missingId;
+      }
+
       id = R.id.hsvFilters;
       HorizontalScrollView hsvFilters = ViewBindings.findChildViewById(rootView, id);
       if (hsvFilters == null) {
@@ -135,20 +169,21 @@ public final class ActivityRecordsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvActiveDateFilter;
+      TextView tvActiveDateFilter = ViewBindings.findChildViewById(rootView, id);
+      if (tvActiveDateFilter == null) {
+        break missingId;
+      }
+
       id = R.id.tvEmpty;
       TextView tvEmpty = ViewBindings.findChildViewById(rootView, id);
       if (tvEmpty == null) {
         break missingId;
       }
 
-      id = R.id.tvTitle;
-      TextView tvTitle = ViewBindings.findChildViewById(rootView, id);
-      if (tvTitle == null) {
-        break missingId;
-      }
-
-      return new ActivityRecordsBinding((ConstraintLayout) rootView, cgFilters, chipAll, chipDaily,
-          chipMonthly, chipWeekly, hsvFilters, rvRecords, tvEmpty, tvTitle);
+      return new ActivityRecordsBinding((ConstraintLayout) rootView, btnBack, btnDateFilter,
+          cgFilters, chipAll, chipDaily, chipMonthly, chipWeekly, headerRow, hsvFilters, rvRecords,
+          tvActiveDateFilter, tvEmpty);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

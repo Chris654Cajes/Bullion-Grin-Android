@@ -1,11 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#FF9D00</color>
-    <color name="primary_dark">#C77A00</color>
-    <color name="secondary">#795548</color> <!-- Brown -->
-    <color name="accent">#FFC107</color>
+    <!-- ===== Golden Orange Game Palette ===== -->
+    <color name="orange_bright">#FFA726</color>
+    <color name="orange_primary">#FF9100</color>
+    <color name="orange_deep">#E65100</color>
+    <color name="gold_amber">#FFC107</color>
+    <color name="gold_amber_light">#FFE082</color>
+    <color name="gold_glow">#FFB300</color>
+
+    <!-- Gradient stops used across game-styled drawables -->
+    <color name="grad_start">#FFE082</color>
+    <color name="grad_mid">#FFA726</color>
+    <color name="grad_end">#E65100</color>
+
+    <!-- ===== Dark Theme Base ===== -->
+    <color name="bg_void">#0A0A0E</color>
+    <color name="bg_deep">#0F0F14</color>
+    <color name="surface_panel">#17171F</color>
+    <color name="surface_panel_alt">#1E1E28</color>
+    <color name="surface_raised">#242430</color>
+    <color name="border_subtle">#2C2C38</color>
+
+    <!-- ===== Text ===== -->
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-    <color name="gray">#888888</color>
-    <color name="light_gray">#F5F5F5</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B7B7C4</color>
+    <color name="text_muted">#7C7C8A</color>
+    <color name="gray">#8A8A96</color>
+    <color name="gray_text">#9B9BA8</color>
+    <color name="black_on_gold">#1A1000</color>
+    <color name="black_matte">#0A0A0E</color>
+
+    <!-- ===== Semantic ===== -->
+    <color name="primary">@color/orange_primary</color>
+    <color name="primary_dark">@color/orange_deep</color>
+    <color name="secondary">@color/gold_amber</color>
+    <color name="secondary_dark">@color/gold_glow</color>
+
+    <color name="success">#4CD964</color>
+    <color name="error">#FF5252</color>
+    <color name="streak_flame">#FF7043</color>
+    <color name="xp_glow">#FFC107</color>
+
+    <!-- Legacy aliases kept so any unreferenced-but-existing usage still resolves -->
+    <color name="gold_primary">@color/orange_primary</color>
+    <color name="gold_light">@color/gold_amber_light</color>
+    <color name="gold_dark">@color/orange_deep</color>
+    <color name="gold_pale">#332417</color>
+    <color name="green_primary">@color/gold_amber</color>
+    <color name="green_light">@color/gold_amber_light</color>
+    <color name="green_accent">#2A2213</color>
+    <color name="off_white">@color/bg_void</color>
+    <color name="black_surface">@color/surface_panel</color>
+    <color name="light_gray">@color/surface_panel_alt</color>
+    <color name="divider">@color/border_subtle</color>
 </resources>

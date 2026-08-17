@@ -29,16 +29,24 @@ object CurrencyUtils {
             format.currency = Currency.getInstance(code)
             format.format(amount)
         } catch (e: Exception) {
-            // Fallback to simple formatting if currency code is invalid
             String.format(Locale.getDefault(), "%s %.2f", code, amount)
         }
     }
 
+    /** Every ISO-4217 currency available on-device, sorted alphabetically, ready for a dropdown. */
     fun getAllCurrencies(): List<Pair<String, String>> {
         return Currency.getAvailableCurrencies()
             .asSequence()
             .sortedBy { it.currencyCode }
-            .map { it.currencyCode to "${it.currencyCode} - ${it.displayName}" }
+            .map { currency ->
+                val symbol = currency.getSymbol(Locale.getDefault())
+                val display = if (symbol != currency.currencyCode) {
+                    "${currency.currencyCode} ($symbol) - ${currency.displayName}"
+                } else {
+                    "${currency.currencyCode} - ${currency.displayName}"
+                }
+                currency.currencyCode to display
+            }
             .toList()
     }
 }

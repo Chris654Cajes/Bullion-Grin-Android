@@ -31,13 +31,18 @@ public final class ItemRecordBinding implements ViewBinding {
   @NonNull
   public final TextView tvNote;
 
+  @NonNull
+  public final View viewIndicator;
+
   private ItemRecordBinding(@NonNull MaterialCardView rootView, @NonNull TextView tvAmount,
-      @NonNull TextView tvDate, @NonNull TextView tvFrequency, @NonNull TextView tvNote) {
+      @NonNull TextView tvDate, @NonNull TextView tvFrequency, @NonNull TextView tvNote,
+      @NonNull View viewIndicator) {
     this.rootView = rootView;
     this.tvAmount = tvAmount;
     this.tvDate = tvDate;
     this.tvFrequency = tvFrequency;
     this.tvNote = tvNote;
+    this.viewIndicator = viewIndicator;
   }
 
   @Override
@@ -91,8 +96,14 @@ public final class ItemRecordBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.viewIndicator;
+      View viewIndicator = ViewBindings.findChildViewById(rootView, id);
+      if (viewIndicator == null) {
+        break missingId;
+      }
+
       return new ItemRecordBinding((MaterialCardView) rootView, tvAmount, tvDate, tvFrequency,
-          tvNote);
+          tvNote, viewIndicator);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

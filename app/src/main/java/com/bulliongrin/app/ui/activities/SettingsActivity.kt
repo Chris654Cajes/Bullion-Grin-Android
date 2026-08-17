@@ -1,50 +1,46 @@
 package com.bulliongrin.app.ui.activities
 
-import android.content.Context
+import android.Manifest
+import android.app.TimePickerDialog
+import android.os.Build
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.CompoundButton
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.edit
 import com.bulliongrin.app.databinding.ActivitySettingsBinding
+import com.bulliongrin.app.ui.dialogs.ReportOptionsDialog
 import com.bulliongrin.app.utils.CurrencyUtils
+import com.bulliongrin.app.utils.NotificationHelper
+import com.bulliongrin.app.utils.ReminderScheduler
+import com.bulliongrin.app.utils.SummaryPeriod
+import java.util.Locale
 
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) {
+                // Permission denied — reflect that the toggles won't actually deliver notifications.
+                binding.switchNotifications.isChecked = false
+                ReminderScheduler.setReminderEnabled(this, false)
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setupThemeSwitch()
-        setupNotificationSwitch()
+        binding.btnBack.setOnClickListener { finish() }
+
         setupCurrencyDropdown()
-    }
-
-    private fun setupThemeSwitch() {
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        binding.switchDarkMode.isChecked = prefs.getBoolean(KEY_DARK_MODE, false)
-
-        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
-            savePreference(KEY_DARK_MODE, isChecked)
-            if (isChecked) {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            }
-        }
-    }
-
-    private fun setupNotificationSwitch() {
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        binding.switchNotifications.isChecked = prefs.getBoolean(KEY_NOTIFICATIONS, true)
-
-        binding.switchNotifications.setOnCheckedChangeListener { _, isChecked ->
-            savePreference(KEY_NOTIFICATIONS, isChecked)
-            // In a real app, we'd enable/disable WorkManager here
-        }
+        setupReminderSwitch()
+        setupSummarySwitches()
+        setupTimePicker()
+        setupReportGeneration()
     }
 
     private fun setupCurrencyDropdown() {
@@ -68,16 +64,72 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun savePreference(key: String, value: Boolean) {
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit {
-            putBoolean(key, value)
+    private fun setupReminderSwitch() {
+        binding.switchNotifications.isChecked = ReminderScheduler.isReminderEnabled(this)
+        binding.switchNotifications.setOnCheckedChangeListener { _, isChecked ->
+            handleToggle(isChecked) { enabled -> ReminderScheduler.setReminderEnabled(this, enabled) }
         }
     }
 
-    companion object {
-        private const val PREFS_NAME = "BullionGrinPrefs"
-        private const val KEY_DARK_MODE = "dark_mode"
-        private const val KEY_NOTIFICATIONS = "notifications"
+    private fun setupSummarySwitches() {
+        bindSummarySwitch(binding.switchSummaryDaily, SummaryPeriod.DAILY)
+        bindSummarySwitch(binding.switchSummaryWeekly, SummaryPeriod.WEEKLY)
+        bindSummarySwitch(binding.switchSummaryMonthly, SummaryPeriod.MONTHLY)
+        bindSummarySwitch(binding.switchSummaryYearly, SummaryPeriod.YEARLY)
+    }
+
+    private fun bindSummarySwitch(switch: CompoundButton, period: SummaryPeriod) {
+        switch.isChecked = ReminderScheduler.isSummaryEnabled(this, period)
+        switch.setOnCheckedChangeListener { _, isChecked ->
+            handleToggle(isChecked) { enabled -> ReminderScheduler.setSummaryEnabled(this, period, enabled) }
+        }
+    }
+
+    /** Requests the POST_NOTIFICATIONS runtime permission (Android 13+) before actually enabling a toggle. */
+    private fun handleToggle(isChecked: Boolean, apply: (Boolean) -> Unit) {
+        if (isChecked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !NotificationHelper.hasNotificationPermission(this)
+        ) {
+            apply(true)
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            apply(isChecked)
+        }
+    }
+
+    private fun setupTimePicker() {
+        updateTimeButtonLabel()
+        binding.btnNotificationTime.setOnClickListener {
+            val hour = ReminderScheduler.getHour(this)
+            val minute = ReminderScheduler.getMinute(this)
+            TimePickerDialog(
+                this,
+                { _, selectedHour, selectedMinute ->
+                    ReminderScheduler.setTime(this, selectedHour, selectedMinute)
+                    updateTimeButtonLabel()
+                },
+                hour,
+                minute,
+                false,
+            ).show()
+        }
+    }
+
+    private fun updateTimeButtonLabel() {
+        val hour = ReminderScheduler.getHour(this)
+        val minute = ReminderScheduler.getMinute(this)
+        val amPm = if (hour >= 12) "PM" else "AM"
+        val displayHour = when {
+            hour == 0 -> 12
+            hour > 12 -> hour - 12
+            else -> hour
+        }
+        binding.btnNotificationTime.text = String.format(Locale.getDefault(), "%d:%02d %s", displayHour, minute, amPm)
+    }
+
+    private fun setupReportGeneration() {
+        binding.btnGenerateReport.setOnClickListener {
+            ReportOptionsDialog.show(this)
+        }
     }
 }

@@ -1,8 +1,17 @@
 <resources>
     <string name="app_name">Bullion Grin</string>
     <string name="add_contribution">Add Contribution</string>
-    <string name="records">Savings Records</string>
-    <string name="settings">Settings</string>
+    <string name="app_title">BULLION GRIN</string>
+    <string name="vault_balance">VAULT BALANCE</string>
+    <string name="premium_member">PREMIUM MEMBER</string>
+    <string name="streak_label">STREAK</string>
+    <string name="xp_label">WEALTH XP</string>
+    <string name="deposit_bullion">DEPOSIT BULLION</string>
+    <string name="view_vault_records">VIEW VAULT RECORDS</string>
+    <string name="all_assets">All Assets</string>
+    <string name="vault_empty">VAULT IS CURRENTLY EMPTY</string>
+    <string name="records">Vault Records</string>
+    <string name="settings">Vault Settings</string>
     <string name="total_saved">Total Saved</string>
     <string name="current_streak">Current Streak</string>
     <string name="xp_points">XP Points</string>
@@ -17,9 +26,51 @@
     <string name="annually">Annually</string>
     <string name="date_filter">Date Range</string>
     <string name="amount_filter">Amount</string>
-    <string name="theme_toggle">Dark Mode</string>
-    <string name="notifications">Enable Reminders</string>
+    <string name="notifications">Enable Deposit Reminders</string>
     <string name="select_currency">Select Currency</string>
+    <string name="appearance">Appearance</string>
+    <string name="general">General</string>
+    <string name="about_text">Bullion Grin v2.0\nTrack your savings and build wealth, one level at a time.</string>
     <string name="streak_format">%1$d 🔥</string>
     <string name="xp_format">%1$d XP</string>
+    <string name="new_deposit">NEW DEPOSIT</string>
+    <string name="secure_deposit">SECURE DEPOSIT</string>
+
+    <!-- Gamification -->
+    <string name="level_format">LEVEL %1$d</string>
+    <string name="level_number_format">LEVEL %1$d</string>
+    <string name="xp_to_next_format">%1$d / %2$d XP</string>
+    <string name="quests_title">DAILY QUESTS</string>
+    <string name="achievements_title">ACHIEVEMENTS</string>
+    <string name="achievements_subtitle">Unlock every badge by growing your vault.</string>
+    <string name="level_up_title">LEVEL UP!</string>
+    <string name="keep_grinding">KEEP GRINDING</string>
+    <string name="badges_unlocked_format">New badge(s) unlocked: %1$s</string>
+
+    <!-- Settings: reminders / reports -->
+    <string name="reminders_section">DEPOSIT REMINDER</string>
+    <string name="reminders_desc">Get a daily nudge to add a deposit and keep your streak alive.</string>
+    <string name="progress_reports_section">PROGRESS REPORTS</string>
+    <string name="progress_reports_desc">Get notified how much you\'ve saved on a schedule.</string>
+    <string name="daily_summary">Daily summary</string>
+    <string name="weekly_summary">Weekly summary</string>
+    <string name="monthly_summary">Monthly summary</string>
+    <string name="yearly_summary">Yearly summary</string>
+    <string name="export_section">EXPORT</string>
+    <string name="export_desc">Generate a printable PDF report of your vault activity.</string>
+    <string name="generate_report">GENERATE REPORT</string>
+    <string name="generate_report_title">GENERATE REPORT</string>
+    <string name="generate_report_subtitle">Choose a period to export as PDF.</string>
+    <string name="export_pdf">EXPORT PDF</string>
+    <string name="report_ready">Report ready — choose where to share it.</string>
+
+    <!-- Calendar modal -->
+    <string name="select_date_title">SELECT DATE</string>
+    <string name="single_date">Single Date</string>
+    <string name="date_range">Date Range</string>
+    <string name="no_date_selected">No date selected</string>
+    <string name="clear">CLEAR</string>
+    <string name="apply">APPLY</string>
+    <string name="date_filter_active_none">No date filter applied</string>
+    <string name="date_filter_active_format">Filtered: %1$s</string>
 </resources>

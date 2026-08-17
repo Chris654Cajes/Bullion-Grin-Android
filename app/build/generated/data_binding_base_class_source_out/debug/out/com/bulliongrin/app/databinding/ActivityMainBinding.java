@@ -5,11 +5,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.bulliongrin.app.R;
@@ -20,22 +22,46 @@ import java.lang.String;
 
 public final class ActivityMainBinding implements ViewBinding {
   @NonNull
-  private final ConstraintLayout rootView;
+  private final NestedScrollView rootView;
+
+  @NonNull
+  public final ImageButton btnAchievements;
 
   @NonNull
   public final Button btnAddContribution;
 
   @NonNull
-  public final Button btnSettings;
+  public final ImageButton btnSettings;
 
   @NonNull
   public final Button btnViewRecords;
 
   @NonNull
+  public final MaterialCardView cardLevel;
+
+  @NonNull
   public final MaterialCardView cardTotalSaved;
 
   @NonNull
+  public final TextView labelTotal;
+
+  @NonNull
   public final LinearLayout layoutGamification;
+
+  @NonNull
+  public final LinearLayout layoutQuests;
+
+  @NonNull
+  public final ProgressBar progressXp;
+
+  @NonNull
+  public final TextView tvAppTitle;
+
+  @NonNull
+  public final TextView tvLevelLabel;
+
+  @NonNull
+  public final TextView tvRankTitle;
 
   @NonNull
   public final TextView tvStreak;
@@ -46,25 +72,41 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final TextView tvXP;
 
-  private ActivityMainBinding(@NonNull ConstraintLayout rootView,
-      @NonNull Button btnAddContribution, @NonNull Button btnSettings,
-      @NonNull Button btnViewRecords, @NonNull MaterialCardView cardTotalSaved,
-      @NonNull LinearLayout layoutGamification, @NonNull TextView tvStreak,
-      @NonNull TextView tvTotalSaved, @NonNull TextView tvXP) {
+  @NonNull
+  public final TextView tvXpToNext;
+
+  private ActivityMainBinding(@NonNull NestedScrollView rootView,
+      @NonNull ImageButton btnAchievements, @NonNull Button btnAddContribution,
+      @NonNull ImageButton btnSettings, @NonNull Button btnViewRecords,
+      @NonNull MaterialCardView cardLevel, @NonNull MaterialCardView cardTotalSaved,
+      @NonNull TextView labelTotal, @NonNull LinearLayout layoutGamification,
+      @NonNull LinearLayout layoutQuests, @NonNull ProgressBar progressXp,
+      @NonNull TextView tvAppTitle, @NonNull TextView tvLevelLabel, @NonNull TextView tvRankTitle,
+      @NonNull TextView tvStreak, @NonNull TextView tvTotalSaved, @NonNull TextView tvXP,
+      @NonNull TextView tvXpToNext) {
     this.rootView = rootView;
+    this.btnAchievements = btnAchievements;
     this.btnAddContribution = btnAddContribution;
     this.btnSettings = btnSettings;
     this.btnViewRecords = btnViewRecords;
+    this.cardLevel = cardLevel;
     this.cardTotalSaved = cardTotalSaved;
+    this.labelTotal = labelTotal;
     this.layoutGamification = layoutGamification;
+    this.layoutQuests = layoutQuests;
+    this.progressXp = progressXp;
+    this.tvAppTitle = tvAppTitle;
+    this.tvLevelLabel = tvLevelLabel;
+    this.tvRankTitle = tvRankTitle;
     this.tvStreak = tvStreak;
     this.tvTotalSaved = tvTotalSaved;
     this.tvXP = tvXP;
+    this.tvXpToNext = tvXpToNext;
   }
 
   @Override
   @NonNull
-  public ConstraintLayout getRoot() {
+  public NestedScrollView getRoot() {
     return rootView;
   }
 
@@ -89,6 +131,12 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnAchievements;
+      ImageButton btnAchievements = ViewBindings.findChildViewById(rootView, id);
+      if (btnAchievements == null) {
+        break missingId;
+      }
+
       id = R.id.btnAddContribution;
       Button btnAddContribution = ViewBindings.findChildViewById(rootView, id);
       if (btnAddContribution == null) {
@@ -96,7 +144,7 @@ public final class ActivityMainBinding implements ViewBinding {
       }
 
       id = R.id.btnSettings;
-      Button btnSettings = ViewBindings.findChildViewById(rootView, id);
+      ImageButton btnSettings = ViewBindings.findChildViewById(rootView, id);
       if (btnSettings == null) {
         break missingId;
       }
@@ -107,15 +155,57 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.cardLevel;
+      MaterialCardView cardLevel = ViewBindings.findChildViewById(rootView, id);
+      if (cardLevel == null) {
+        break missingId;
+      }
+
       id = R.id.cardTotalSaved;
       MaterialCardView cardTotalSaved = ViewBindings.findChildViewById(rootView, id);
       if (cardTotalSaved == null) {
         break missingId;
       }
 
+      id = R.id.labelTotal;
+      TextView labelTotal = ViewBindings.findChildViewById(rootView, id);
+      if (labelTotal == null) {
+        break missingId;
+      }
+
       id = R.id.layoutGamification;
       LinearLayout layoutGamification = ViewBindings.findChildViewById(rootView, id);
       if (layoutGamification == null) {
+        break missingId;
+      }
+
+      id = R.id.layoutQuests;
+      LinearLayout layoutQuests = ViewBindings.findChildViewById(rootView, id);
+      if (layoutQuests == null) {
+        break missingId;
+      }
+
+      id = R.id.progressXp;
+      ProgressBar progressXp = ViewBindings.findChildViewById(rootView, id);
+      if (progressXp == null) {
+        break missingId;
+      }
+
+      id = R.id.tvAppTitle;
+      TextView tvAppTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tvAppTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.tvLevelLabel;
+      TextView tvLevelLabel = ViewBindings.findChildViewById(rootView, id);
+      if (tvLevelLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.tvRankTitle;
+      TextView tvRankTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tvRankTitle == null) {
         break missingId;
       }
 
@@ -137,8 +227,16 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityMainBinding((ConstraintLayout) rootView, btnAddContribution, btnSettings,
-          btnViewRecords, cardTotalSaved, layoutGamification, tvStreak, tvTotalSaved, tvXP);
+      id = R.id.tvXpToNext;
+      TextView tvXpToNext = ViewBindings.findChildViewById(rootView, id);
+      if (tvXpToNext == null) {
+        break missingId;
+      }
+
+      return new ActivityMainBinding((NestedScrollView) rootView, btnAchievements,
+          btnAddContribution, btnSettings, btnViewRecords, cardLevel, cardTotalSaved, labelTotal,
+          layoutGamification, layoutQuests, progressXp, tvAppTitle, tvLevelLabel, tvRankTitle,
+          tvStreak, tvTotalSaved, tvXP, tvXpToNext);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

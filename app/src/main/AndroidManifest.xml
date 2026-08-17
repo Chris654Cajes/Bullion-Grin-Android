@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
+        android:name=".BullionGrinApp"
         android:allowBackup="true"
         android:icon="@drawable/app_icon"
         android:label="@string/app_name"
@@ -27,13 +28,28 @@
 
         <activity
             android:name=".ui.activities.RecordsActivity"
-            android:label="Savings Records"
+            android:label="Vault Records"
             android:parentActivityName=".ui.activities.MainActivity" />
 
         <activity
             android:name=".ui.activities.SettingsActivity"
             android:label="Settings"
             android:parentActivityName=".ui.activities.MainActivity" />
+
+        <activity
+            android:name=".ui.activities.AchievementsActivity"
+            android:label="Achievements"
+            android:parentActivityName=".ui.activities.MainActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 

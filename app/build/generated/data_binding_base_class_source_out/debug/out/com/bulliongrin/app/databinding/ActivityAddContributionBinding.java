@@ -6,13 +6,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.bulliongrin.app.R;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import java.lang.NullPointerException;
@@ -21,13 +23,19 @@ import java.lang.String;
 
 public final class ActivityAddContributionBinding implements ViewBinding {
   @NonNull
-  private final ConstraintLayout rootView;
+  private final NestedScrollView rootView;
 
   @NonNull
   public final AutoCompleteTextView actvFrequency;
 
   @NonNull
+  public final ImageButton btnBack;
+
+  @NonNull
   public final Button btnSave;
+
+  @NonNull
+  public final MaterialCardView cardInput;
 
   @NonNull
   public final TextInputEditText etAmount;
@@ -47,14 +55,17 @@ public final class ActivityAddContributionBinding implements ViewBinding {
   @NonNull
   public final TextView tvTitle;
 
-  private ActivityAddContributionBinding(@NonNull ConstraintLayout rootView,
-      @NonNull AutoCompleteTextView actvFrequency, @NonNull Button btnSave,
+  private ActivityAddContributionBinding(@NonNull NestedScrollView rootView,
+      @NonNull AutoCompleteTextView actvFrequency, @NonNull ImageButton btnBack,
+      @NonNull Button btnSave, @NonNull MaterialCardView cardInput,
       @NonNull TextInputEditText etAmount, @NonNull TextInputEditText etNote,
       @NonNull TextInputLayout tilAmount, @NonNull TextInputLayout tilFrequency,
       @NonNull TextInputLayout tilNote, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.actvFrequency = actvFrequency;
+    this.btnBack = btnBack;
     this.btnSave = btnSave;
+    this.cardInput = cardInput;
     this.etAmount = etAmount;
     this.etNote = etNote;
     this.tilAmount = tilAmount;
@@ -65,7 +76,7 @@ public final class ActivityAddContributionBinding implements ViewBinding {
 
   @Override
   @NonNull
-  public ConstraintLayout getRoot() {
+  public NestedScrollView getRoot() {
     return rootView;
   }
 
@@ -96,9 +107,21 @@ public final class ActivityAddContributionBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnBack;
+      ImageButton btnBack = ViewBindings.findChildViewById(rootView, id);
+      if (btnBack == null) {
+        break missingId;
+      }
+
       id = R.id.btnSave;
       Button btnSave = ViewBindings.findChildViewById(rootView, id);
       if (btnSave == null) {
+        break missingId;
+      }
+
+      id = R.id.cardInput;
+      MaterialCardView cardInput = ViewBindings.findChildViewById(rootView, id);
+      if (cardInput == null) {
         break missingId;
       }
 
@@ -138,8 +161,8 @@ public final class ActivityAddContributionBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityAddContributionBinding((ConstraintLayout) rootView, actvFrequency, btnSave,
-          etAmount, etNote, tilAmount, tilFrequency, tilNote, tvTitle);
+      return new ActivityAddContributionBinding((NestedScrollView) rootView, actvFrequency, btnBack,
+          btnSave, cardInput, etAmount, etNote, tilAmount, tilFrequency, tilNote, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

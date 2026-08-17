@@ -9,6 +9,8 @@ class SavingsWorker(context: Context, params: WorkerParameters) : Worker(context
     override fun doWork(): Result {
         NotificationHelper.showNotification(
             applicationContext,
+            NotificationHelper.CHANNEL_REMINDERS,
+            NotificationHelper.NOTIF_ID_REMINDER,
             "Bullion Grin Reminder",
             "Time to add your daily contribution!",
         )

@@ -1,30 +1,214 @@
 [
     {
-        "merged": "com.bulliongrin.app-debug-45:/layout_activity_main.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_main.xml"
+        "merged": "com.bulliongrin.app-debug-45:/layout_dialog_game_calendar.xml.flat",
+        "source": "com.bulliongrin.app-main-47:/layout/dialog_game_calendar.xml"
     },
     {
-        "merged": "com.bulliongrin.app-debug-45:/layout_item_record.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/item_record.xml"
-    },
-    {
-        "merged": "com.bulliongrin.app-debug-45:/drawable_app_icon.png.flat",
-        "source": "com.bulliongrin.app-main-47:/drawable/app_icon.png"
-    },
-    {
-        "merged": "com.bulliongrin.app-debug-45:/layout_activity_settings.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_settings.xml"
-    },
-    {
-        "merged": "com.bulliongrin.app-debug-45:/layout_activity_add_contribution.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_add_contribution.xml"
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_xp_progress.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_xp_progress.xml"
     },
     {
         "merged": "com.bulliongrin.app-debug-45:/layout_activity_records.xml.flat",
         "source": "com.bulliongrin.app-main-47:/layout/activity_records.xml"
     },
     {
-        "merged": "com.bulliongrin.app-debug-45:/drawable_bg_chip_small.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/drawable/bg_chip_small.xml"
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_calendar_day_range.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_calendar_day_range.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_premium_card.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_premium_card.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_dialog_level_up.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\dialog_level_up.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_badge_locked.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_badge_locked.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_gold_gradient.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_gold_gradient.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_calendar_day_today.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_calendar_day_today.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_gem.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_gem.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_close_game.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_close_game.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_trophy.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_trophy.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_activity_achievements.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_achievements.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_target.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_target.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_back_arrow.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_back_arrow.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_lock.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_lock.xml"
+    },
+    {
+        "merged": "com.bulliongrin.app-debug-45:/layout_dialog_report_options.xml.flat",
+        "source": "com.bulliongrin.app-main-47:/layout/dialog_report_options.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_item_record.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_record.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_chip_premium.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_chip_premium.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_game_panel.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_game_panel.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_premium_card_dark.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_premium_card_dark.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_activity_records.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_records.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_level_badge.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_level_badge.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_app_icon.png.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\app_icon.png"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_modal_panel.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_modal_panel.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_dialog_report_options.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\dialog_report_options.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_item_achievement.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_achievement.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_calendar_game.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_calendar_game.xml"
+    },
+    {
+        "merged": "com.bulliongrin.app-debug-45:/color_chip_text_color.xml.flat",
+        "source": "com.bulliongrin.app-main-47:/color/chip_text_color.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_bell_game.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_bell_game.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_chip_small.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_chip_small.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_coin.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_coin.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_activity_settings.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_input_game.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_input_game.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\xml_file_paths.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_calendar_day_selected.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_calendar_day_selected.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_chevron_right.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_chevron_right.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_crown.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_crown.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_activity_add_contribution.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_add_contribution.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_star.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_star.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_download.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_download.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_chevron_left.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_chevron_left.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_badge_unlocked.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_badge_unlocked.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_activity_main.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_shield.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_shield.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_item_quest.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_quest.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_dialog_game_calendar.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\dialog_game_calendar.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_report.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_report.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_progress_fill.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_progress_fill.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_game_panel_bright.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_game_panel_bright.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_flame.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_flame.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_progress_track.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_progress_track.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_check_game.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_check_game.xml"
     }
 ]

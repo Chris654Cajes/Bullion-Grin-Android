@@ -1,13 +1,17 @@
 package com.bulliongrin.app.ui.activities
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import com.bulliongrin.app.R
 import com.bulliongrin.app.databinding.ActivityMainBinding
+import com.bulliongrin.app.databinding.ItemQuestBinding
+import com.bulliongrin.app.gamification.AchievementCatalog
+import com.bulliongrin.app.gamification.LevelUtils
+import com.bulliongrin.app.gamification.QuestEngine
+import com.bulliongrin.app.ui.dialogs.LevelUpDialog
 import com.bulliongrin.app.utils.CurrencyUtils
 import com.bulliongrin.app.viewmodel.SavingsViewModel
 
@@ -17,34 +21,12 @@ class MainActivity : AppCompatActivity() {
     private val viewModel: SavingsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        applyTheme()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         setupObservers()
         setupListeners()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // Refresh UI in case currency was changed in Settings
-        refreshUI()
-    }
-
-    private fun refreshUI() {
-        val total = viewModel.totalSaved.value ?: 0.0
-        binding.tvTotalSaved.text = CurrencyUtils.formatAmount(this, total)
-    }
-
-    private fun applyTheme() {
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val isDarkMode = prefs.getBoolean(KEY_DARK_MODE, false)
-        if (isDarkMode) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        }
     }
 
     private fun setupObservers() {
@@ -56,7 +38,46 @@ class MainActivity : AppCompatActivity() {
             if (stats != null) {
                 binding.tvStreak.text = getString(R.string.streak_format, stats.streak)
                 binding.tvXP.text = getString(R.string.xp_format, stats.xp)
+
+                val level = LevelUtils.levelForXp(stats.xp)
+                val rank = LevelUtils.rankTitle(level)
+                binding.tvLevelLabel.text = getString(R.string.level_format, level)
+                binding.tvRankTitle.text = rank
+                binding.progressXp.progress = LevelUtils.progressPercent(stats.xp)
+                binding.tvXpToNext.text = getString(
+                    R.string.xp_to_next_format,
+                    LevelUtils.xpIntoCurrentLevel(stats.xp),
+                    LevelUtils.xpNeededForNextLevel(),
+                )
             }
+        }
+
+        viewModel.allRecords.observe(this) { records ->
+            renderQuests(records ?: emptyList())
+        }
+
+        viewModel.depositEvent.observe(this) { event ->
+            val result = event.getIfNotHandled() ?: return@observe
+            if (result.leveledUp || result.newlyUnlocked.isNotEmpty()) {
+                val level = LevelUtils.levelForXp(result.updatedStats.xp)
+                val rank = LevelUtils.rankTitle(level)
+                val achievements = result.newlyUnlocked.mapNotNull { AchievementCatalog.byId(it) }
+                LevelUpDialog.show(this, level, rank, achievements)
+            }
+        }
+    }
+
+    private fun renderQuests(records: List<com.bulliongrin.app.data.entity.SavingsRecord>) {
+        val quests = QuestEngine.buildQuests(records)
+        binding.layoutQuests.removeAllViews()
+        quests.forEach { quest ->
+            val itemBinding = ItemQuestBinding.inflate(LayoutInflater.from(this), binding.layoutQuests, false)
+            itemBinding.tvQuestTitle.text = quest.title
+            itemBinding.tvQuestDesc.text = quest.description
+            itemBinding.tvQuestProgress.text = "${quest.progress}/${quest.target}"
+            itemBinding.progressQuest.max = quest.target
+            itemBinding.progressQuest.progress = quest.progress
+            binding.layoutQuests.addView(itemBinding.root)
         }
     }
 
@@ -72,10 +93,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-    }
 
-    companion object {
-        private const val PREFS_NAME = "BullionGrinPrefs"
-        private const val KEY_DARK_MODE = "dark_mode"
+        binding.btnAchievements.setOnClickListener {
+            startActivity(Intent(this, AchievementsActivity::class.java))
+        }
     }
 }

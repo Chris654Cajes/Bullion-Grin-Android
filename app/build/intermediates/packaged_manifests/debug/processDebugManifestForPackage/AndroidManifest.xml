@@ -21,6 +21,7 @@
     <uses-permission android:name="com.bulliongrin.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
+        android:name="com.bulliongrin.app.BullionGrinApp"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
@@ -45,13 +46,26 @@
             android:parentActivityName="com.bulliongrin.app.ui.activities.MainActivity" />
         <activity
             android:name="com.bulliongrin.app.ui.activities.RecordsActivity"
-            android:label="Savings Records"
+            android:label="Vault Records"
             android:parentActivityName="com.bulliongrin.app.ui.activities.MainActivity" />
         <activity
             android:name="com.bulliongrin.app.ui.activities.SettingsActivity"
             android:label="Settings"
             android:parentActivityName="com.bulliongrin.app.ui.activities.MainActivity" />
+        <activity
+            android:name="com.bulliongrin.app.ui.activities.AchievementsActivity"
+            android:label="Achievements"
+            android:parentActivityName="com.bulliongrin.app.ui.activities.MainActivity" />
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.bulliongrin.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="com.bulliongrin.app.androidx-startup"

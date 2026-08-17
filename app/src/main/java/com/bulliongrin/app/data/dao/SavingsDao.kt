@@ -23,6 +23,15 @@ interface SavingsDao {
     @Query("SELECT SUM(amount) FROM savings_records")
     fun getTotalSaved(): LiveData<Double>
 
+    @Query("SELECT SUM(amount) FROM savings_records WHERE date >= :startDate AND date <= :endDate")
+    suspend fun getTotalSavedInRangeSync(startDate: Long, endDate: Long): Double?
+
+    @Query("SELECT * FROM savings_records WHERE date >= :startDate AND date <= :endDate ORDER BY date DESC")
+    suspend fun getRecordsInRangeSync(startDate: Long, endDate: Long): List<SavingsRecord>
+
+    @Query("SELECT COUNT(*) FROM savings_records")
+    suspend fun getRecordCountSync(): Int
+
     // User Stats
     @Query("SELECT * FROM user_stats WHERE id = 1")
     fun getUserStats(): LiveData<UserStats>

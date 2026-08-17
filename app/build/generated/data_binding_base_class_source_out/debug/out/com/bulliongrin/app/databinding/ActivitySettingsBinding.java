@@ -5,13 +5,17 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AutoCompleteTextView;
+import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.bulliongrin.app.R;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputLayout;
 import java.lang.NullPointerException;
@@ -20,16 +24,46 @@ import java.lang.String;
 
 public final class ActivitySettingsBinding implements ViewBinding {
   @NonNull
-  private final ConstraintLayout rootView;
+  private final NestedScrollView rootView;
 
   @NonNull
   public final AutoCompleteTextView actvCurrency;
 
   @NonNull
-  public final SwitchMaterial switchDarkMode;
+  public final ImageButton btnBack;
+
+  @NonNull
+  public final Button btnGenerateReport;
+
+  @NonNull
+  public final MaterialButton btnNotificationTime;
+
+  @NonNull
+  public final MaterialCardView cardCurrency;
+
+  @NonNull
+  public final MaterialCardView cardExport;
+
+  @NonNull
+  public final MaterialCardView cardReminders;
+
+  @NonNull
+  public final MaterialCardView cardReports;
 
   @NonNull
   public final SwitchMaterial switchNotifications;
+
+  @NonNull
+  public final SwitchMaterial switchSummaryDaily;
+
+  @NonNull
+  public final SwitchMaterial switchSummaryMonthly;
+
+  @NonNull
+  public final SwitchMaterial switchSummaryWeekly;
+
+  @NonNull
+  public final SwitchMaterial switchSummaryYearly;
 
   @NonNull
   public final TextInputLayout tilCurrency;
@@ -37,25 +71,36 @@ public final class ActivitySettingsBinding implements ViewBinding {
   @NonNull
   public final TextView tvAbout;
 
-  @NonNull
-  public final TextView tvTitle;
-
-  private ActivitySettingsBinding(@NonNull ConstraintLayout rootView,
-      @NonNull AutoCompleteTextView actvCurrency, @NonNull SwitchMaterial switchDarkMode,
-      @NonNull SwitchMaterial switchNotifications, @NonNull TextInputLayout tilCurrency,
-      @NonNull TextView tvAbout, @NonNull TextView tvTitle) {
+  private ActivitySettingsBinding(@NonNull NestedScrollView rootView,
+      @NonNull AutoCompleteTextView actvCurrency, @NonNull ImageButton btnBack,
+      @NonNull Button btnGenerateReport, @NonNull MaterialButton btnNotificationTime,
+      @NonNull MaterialCardView cardCurrency, @NonNull MaterialCardView cardExport,
+      @NonNull MaterialCardView cardReminders, @NonNull MaterialCardView cardReports,
+      @NonNull SwitchMaterial switchNotifications, @NonNull SwitchMaterial switchSummaryDaily,
+      @NonNull SwitchMaterial switchSummaryMonthly, @NonNull SwitchMaterial switchSummaryWeekly,
+      @NonNull SwitchMaterial switchSummaryYearly, @NonNull TextInputLayout tilCurrency,
+      @NonNull TextView tvAbout) {
     this.rootView = rootView;
     this.actvCurrency = actvCurrency;
-    this.switchDarkMode = switchDarkMode;
+    this.btnBack = btnBack;
+    this.btnGenerateReport = btnGenerateReport;
+    this.btnNotificationTime = btnNotificationTime;
+    this.cardCurrency = cardCurrency;
+    this.cardExport = cardExport;
+    this.cardReminders = cardReminders;
+    this.cardReports = cardReports;
     this.switchNotifications = switchNotifications;
+    this.switchSummaryDaily = switchSummaryDaily;
+    this.switchSummaryMonthly = switchSummaryMonthly;
+    this.switchSummaryWeekly = switchSummaryWeekly;
+    this.switchSummaryYearly = switchSummaryYearly;
     this.tilCurrency = tilCurrency;
     this.tvAbout = tvAbout;
-    this.tvTitle = tvTitle;
   }
 
   @Override
   @NonNull
-  public ConstraintLayout getRoot() {
+  public NestedScrollView getRoot() {
     return rootView;
   }
 
@@ -86,15 +131,75 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.switchDarkMode;
-      SwitchMaterial switchDarkMode = ViewBindings.findChildViewById(rootView, id);
-      if (switchDarkMode == null) {
+      id = R.id.btnBack;
+      ImageButton btnBack = ViewBindings.findChildViewById(rootView, id);
+      if (btnBack == null) {
+        break missingId;
+      }
+
+      id = R.id.btnGenerateReport;
+      Button btnGenerateReport = ViewBindings.findChildViewById(rootView, id);
+      if (btnGenerateReport == null) {
+        break missingId;
+      }
+
+      id = R.id.btnNotificationTime;
+      MaterialButton btnNotificationTime = ViewBindings.findChildViewById(rootView, id);
+      if (btnNotificationTime == null) {
+        break missingId;
+      }
+
+      id = R.id.cardCurrency;
+      MaterialCardView cardCurrency = ViewBindings.findChildViewById(rootView, id);
+      if (cardCurrency == null) {
+        break missingId;
+      }
+
+      id = R.id.cardExport;
+      MaterialCardView cardExport = ViewBindings.findChildViewById(rootView, id);
+      if (cardExport == null) {
+        break missingId;
+      }
+
+      id = R.id.cardReminders;
+      MaterialCardView cardReminders = ViewBindings.findChildViewById(rootView, id);
+      if (cardReminders == null) {
+        break missingId;
+      }
+
+      id = R.id.cardReports;
+      MaterialCardView cardReports = ViewBindings.findChildViewById(rootView, id);
+      if (cardReports == null) {
         break missingId;
       }
 
       id = R.id.switchNotifications;
       SwitchMaterial switchNotifications = ViewBindings.findChildViewById(rootView, id);
       if (switchNotifications == null) {
+        break missingId;
+      }
+
+      id = R.id.switchSummaryDaily;
+      SwitchMaterial switchSummaryDaily = ViewBindings.findChildViewById(rootView, id);
+      if (switchSummaryDaily == null) {
+        break missingId;
+      }
+
+      id = R.id.switchSummaryMonthly;
+      SwitchMaterial switchSummaryMonthly = ViewBindings.findChildViewById(rootView, id);
+      if (switchSummaryMonthly == null) {
+        break missingId;
+      }
+
+      id = R.id.switchSummaryWeekly;
+      SwitchMaterial switchSummaryWeekly = ViewBindings.findChildViewById(rootView, id);
+      if (switchSummaryWeekly == null) {
+        break missingId;
+      }
+
+      id = R.id.switchSummaryYearly;
+      SwitchMaterial switchSummaryYearly = ViewBindings.findChildViewById(rootView, id);
+      if (switchSummaryYearly == null) {
         break missingId;
       }
 
@@ -110,14 +215,10 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tvTitle;
-      TextView tvTitle = ViewBindings.findChildViewById(rootView, id);
-      if (tvTitle == null) {
-        break missingId;
-      }
-
-      return new ActivitySettingsBinding((ConstraintLayout) rootView, actvCurrency, switchDarkMode,
-          switchNotifications, tilCurrency, tvAbout, tvTitle);
+      return new ActivitySettingsBinding((NestedScrollView) rootView, actvCurrency, btnBack,
+          btnGenerateReport, btnNotificationTime, cardCurrency, cardExport, cardReminders,
+          cardReports, switchNotifications, switchSummaryDaily, switchSummaryMonthly,
+          switchSummaryWeekly, switchSummaryYearly, tilCurrency, tvAbout);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
