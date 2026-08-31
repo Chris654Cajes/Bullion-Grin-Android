@@ -25,11 +25,22 @@
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/period_label"
+        android:textColor="@color/gold_amber"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:textAllCaps="true" />
+
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/cgReportPeriod"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="8dp"
         app:singleSelection="true"
         app:selectionRequired="true">
 
@@ -63,6 +74,83 @@
             android:text="@string/annually" />
     </com.google.android.material.chip.ChipGroup>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/design_style_label"
+        android:textColor="@color/gold_amber"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:textAllCaps="true" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/cgDesignStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:singleSelection="true"
+        app:selectionRequired="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipDesignGame"
+            style="@style/GameChip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/design_game_hud" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipDesignClassic"
+            style="@style/GameChip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/design_classic" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/file_type_label"
+        android:textColor="@color/gold_amber"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:textAllCaps="true" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/cgFileType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:singleSelection="true"
+        app:selectionRequired="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipFilePdf"
+            style="@style/GameChip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/file_type_pdf" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipFileCsv"
+            style="@style/GameChip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/file_type_csv" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipFileExcel"
+            style="@style/GameChip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/file_type_excel" />
+    </com.google.android.material.chip.ChipGroup>
+
     <Button
         android:id="@+id/btnGenerateReport"
         style="@style/GameButton"
@@ -71,6 +159,6 @@
         android:layout_marginTop="22dp"
         android:drawableStart="@drawable/ic_download"
         android:drawablePadding="8dp"
-        android:text="@string/export_pdf" />
+        android:text="@string/download_report" />
 
 </LinearLayout>

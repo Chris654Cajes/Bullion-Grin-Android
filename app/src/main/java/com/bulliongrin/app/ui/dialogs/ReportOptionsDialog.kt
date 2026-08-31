@@ -1,8 +1,6 @@
 package com.bulliongrin.app.ui.dialogs
 
-import android.app.Activity
 import android.app.Dialog
-import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
@@ -12,14 +10,20 @@ import androidx.lifecycle.lifecycleScope
 import com.bulliongrin.app.R
 import com.bulliongrin.app.data.database.AppDatabase
 import com.bulliongrin.app.data.repository.SavingsRepository
+import com.bulliongrin.app.utils.ClassicPdfReportGenerator
+import com.bulliongrin.app.utils.CsvReportGenerator
+import com.bulliongrin.app.utils.ExcelReportGenerator
+import com.bulliongrin.app.utils.FileDownloader
 import com.bulliongrin.app.utils.InsetsUtils
 import com.bulliongrin.app.utils.PdfReportGenerator
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-/** Lets the user pick Daily / Weekly / Monthly / Yearly, then generates & shares a PDF vault report. */
+/** Lets the user pick a period, design style, and file type, then downloads the report locally. */
 object ReportOptionsDialog {
 
     fun show(activity: androidx.appcompat.app.AppCompatActivity) {
@@ -31,6 +35,8 @@ object ReportOptionsDialog {
         InsetsUtils.applySystemBarInsetsToDialog(dialog)
 
         val chipGroup = view.findViewById<com.google.android.material.chip.ChipGroup>(R.id.cgReportPeriod)
+        val designChipGroup = view.findViewById<com.google.android.material.chip.ChipGroup>(R.id.cgDesignStyle)
+        val fileTypeChipGroup = view.findViewById<com.google.android.material.chip.ChipGroup>(R.id.cgFileType)
         val generateBtn = view.findViewById<android.widget.Button>(R.id.btnGenerateReport)
 
         generateBtn.setOnClickListener {
@@ -52,23 +58,44 @@ object ReportOptionsDialog {
             val sdf = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
             val rangeLabel = "${sdf.format(java.util.Date(start))} - ${sdf.format(java.util.Date(end))}"
 
+            val isClassic = designChipGroup.checkedChipId == R.id.chipDesignClassic
+            val fileTypeId = fileTypeChipGroup.checkedChipId
+
             activity.lifecycleScope.launch {
                 val dao = AppDatabase.getDatabase(activity).savingsDao()
                 val repository = SavingsRepository(dao)
                 val total = repository.getTotalSavedInRange(start, end)
                 val records = repository.getRecordsInRange(start, end)
 
-                val file = PdfReportGenerator.generate(activity, label, rangeLabel, total, records)
-                val uri = PdfReportGenerator.getShareUri(activity, file)
-
-                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "application/pdf"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                val (file, mimeType) = withContext(Dispatchers.IO) {
+                    when (fileTypeId) {
+                        R.id.chipFileCsv -> {
+                            CsvReportGenerator.generate(activity, label, rangeLabel, total, records) to "text/csv"
+                        }
+                        R.id.chipFileExcel -> {
+                            ExcelReportGenerator.generate(activity, label, rangeLabel, total, records) to "application/vnd.ms-excel"
+                        }
+                        else -> {
+                            if (isClassic) {
+                                ClassicPdfReportGenerator.generate(activity, label, rangeLabel, total, records) to "application/pdf"
+                            } else {
+                                PdfReportGenerator.generate(activity, label, rangeLabel, total, records) to "application/pdf"
+                            }
+                        }
+                    }
                 }
+
+                val saved = withContext(Dispatchers.IO) {
+                    FileDownloader.saveToDownloads(activity, file, mimeType)
+                }
+
                 dialog.dismiss()
-                Toast.makeText(activity, activity.getString(R.string.report_ready), Toast.LENGTH_SHORT).show()
-                activity.startActivity(Intent.createChooser(shareIntent, activity.getString(R.string.export_pdf)))
+
+                if (saved) {
+                    Toast.makeText(activity, activity.getString(R.string.report_downloaded), Toast.LENGTH_LONG).show()
+                } else {
+                    Toast.makeText(activity, activity.getString(R.string.report_download_failed), Toast.LENGTH_SHORT).show()
+                }
             }
         }
 

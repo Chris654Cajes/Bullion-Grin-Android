@@ -57,12 +57,21 @@
     <string name="monthly_summary">Monthly summary</string>
     <string name="yearly_summary">Yearly summary</string>
     <string name="export_section">EXPORT</string>
-    <string name="export_desc">Generate a printable PDF report of your vault activity.</string>
+    <string name="export_desc">Download a report of your vault activity to your device.</string>
     <string name="generate_report">GENERATE REPORT</string>
     <string name="generate_report_title">GENERATE REPORT</string>
-    <string name="generate_report_subtitle">Choose a period to export as PDF.</string>
-    <string name="export_pdf">EXPORT PDF</string>
-    <string name="report_ready">Report ready — choose where to share it.</string>
+    <string name="generate_report_subtitle">Choose a period, design style, and file type to export.</string>
+    <string name="period_label">PERIOD</string>
+    <string name="design_style_label">DESIGN STYLE</string>
+    <string name="design_game_hud">Game HUD</string>
+    <string name="design_classic">Classic</string>
+    <string name="file_type_label">FILE TYPE</string>
+    <string name="file_type_pdf">PDF</string>
+    <string name="file_type_csv">CSV</string>
+    <string name="file_type_excel">EXCEL (.xls)</string>
+    <string name="download_report">DOWNLOAD REPORT</string>
+    <string name="report_downloaded">Report downloaded to Downloads folder.</string>
+    <string name="report_download_failed">Failed to save report. Try again.</string>
 
     <!-- Calendar modal -->
     <string name="select_date_title">SELECT DATE</string>

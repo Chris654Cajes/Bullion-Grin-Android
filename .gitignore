@@ -85,22 +85,49 @@ ehthumbs.db
 Thumbs.db
 Icon?
 desktop.ini
+$RECYCLE.BIN/
+*.lnk
 
 # ---------- Editors ----------
 .vscode/
 *.swp
+*.swo
+*~
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+.idea/caches
 
 # ---------- Backup / temp ----------
 *.bak
-*~
+*.orig
 .temp
 .tmp
-*.orig
+*.tmp
 
 # ---------- Python (if any) ----------
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+env/
+venv/
+
+# ---------- Node (if any) ----------
+node_modules/
+
+# ---------- Android generated ----------
+app/build/
+app/release/
+*.jks
+*.keystore
 
 # ---------- Misc ----------
 lint-output/
+lint-results/
+lint/
+report/
+.accesstrample

@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId "com.bulliongrin.app"
-        minSdk 24
+        minSdk 26
         targetSdk 36
         versionCode 1
         versionName "1.0"
@@ -62,6 +62,9 @@ dependencies {
 
     // Coroutines
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // JExcelAPI for Android-compatible Excel (.xls) export
+    implementation 'net.sourceforge.jexcelapi:jxl:2.6.12'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'

@@ -1,7 +1,8 @@
-#Tue Sep 01 01:20:15 SGT 2026
+#Tue Sep 01 04:12:35 SGT 2026
 base.0=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\9\\classes.dex
+base.11=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
 base.2=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
 base.3=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\13\\classes.dex
 base.4=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\2\\classes.dex
@@ -13,6 +14,7 @@ base.9=D\:\\Android Studio Projects\\Bullion-Grin-Android\\app\\build\\intermedi
 path.0=classes.dex
 path.1=0/classes.dex
 path.10=9/classes.dex
+path.11=classes2.dex
 path.2=10/classes.dex
 path.3=13/classes.dex
 path.4=2/classes.dex
@@ -24,6 +26,7 @@ path.9=8/classes.dex
 renamed.0=classes.dex
 renamed.1=classes2.dex
 renamed.10=classes11.dex
+renamed.11=classes12.dex
 renamed.2=classes3.dex
 renamed.3=classes4.dex
 renamed.4=classes5.dex
