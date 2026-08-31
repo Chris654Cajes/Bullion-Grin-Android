@@ -11,6 +11,7 @@ import android.view.Window
 import android.widget.TextView
 import com.bulliongrin.app.R
 import com.bulliongrin.app.gamification.Achievement
+import com.bulliongrin.app.utils.InsetsUtils
 
 object LevelUpDialog {
 
@@ -22,6 +23,7 @@ object LevelUpDialog {
         val view = LayoutInflater.from(activity).inflate(R.layout.dialog_level_up, null)
         dialog.setContentView(view)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        InsetsUtils.applySystemBarInsetsToDialog(dialog)
 
         view.findViewById<TextView>(R.id.tvNewLevel).text = activity.getString(R.string.level_number_format, newLevel)
         view.findViewById<TextView>(R.id.tvRankTitle).text = rankTitle

@@ -1,8 +1,10 @@
 package com.bulliongrin.app.ui.activities
 
 import android.content.Intent
+import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.bulliongrin.app.R
@@ -37,6 +39,12 @@ class MainActivity : AppCompatActivity() {
         setupListeners()
     }
 
+    override fun onResume() {
+        super.onResume()
+        val total = viewModel.totalSaved.value
+        binding.tvTotalSaved.text = CurrencyUtils.formatAmount(this, total ?: 0.0)
+    }
+
     private fun setupObservers() {
         viewModel.totalSaved.observe(this) { total ->
             binding.tvTotalSaved.text = CurrencyUtils.formatAmount(this, total ?: 0.0)
@@ -51,11 +59,11 @@ class MainActivity : AppCompatActivity() {
                 val rank = LevelUtils.rankTitle(level)
                 binding.tvLevelLabel.text = getString(R.string.level_format, level)
                 binding.tvRankTitle.text = rank
-                binding.progressXp.progress = LevelUtils.progressPercent(stats.xp)
+                animateXpProgress(LevelUtils.progressPercent(stats.xp))
                 binding.tvXpToNext.text = getString(
                     R.string.xp_to_next_format,
                     LevelUtils.xpIntoCurrentLevel(stats.xp),
-                    LevelUtils.xpNeededForNextLevel(),
+                    LevelUtils.xpNeededForNextLevel(level),
                 )
             }
         }
@@ -75,18 +83,50 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** Slides the Wealth XP progress bar from its current value to [target], with a smooth ease-out. */
+    private fun animateXpProgress(target: Int) {
+        val targetProgress = target.coerceIn(0, binding.progressXp.max)
+        val animator = ObjectAnimator.ofInt(binding.progressXp, "progress", targetProgress)
+        animator.duration = 700L
+        animator.interpolator = DecelerateInterpolator()
+        animator.start()
+    }
+
     private fun renderQuests(records: List<com.bulliongrin.app.data.entity.SavingsRecord>) {
         val quests = QuestEngine.buildQuests(records)
         binding.layoutQuests.removeAllViews()
-        quests.forEach { quest ->
+        quests.forEachIndexed { index, quest ->
             val itemBinding = ItemQuestBinding.inflate(LayoutInflater.from(this), binding.layoutQuests, false)
             itemBinding.tvQuestTitle.text = quest.title
             itemBinding.tvQuestDesc.text = quest.description
             itemBinding.tvQuestProgress.text = "${quest.progress}/${quest.target}"
             itemBinding.progressQuest.max = quest.target
-            itemBinding.progressQuest.progress = quest.progress
             binding.layoutQuests.addView(itemBinding.root)
+            animateQuestProgress(itemBinding.progressQuest, quest.progress, index)
         }
+    }
+
+    /** Slides each quest card in and animates its progress bar up to the current value. */
+    private fun animateQuestProgress(progressBar: android.widget.ProgressBar, target: Int, index: Int) {
+        progressBar.alpha = 0f
+        progressBar.translationY = progressBar.resources.displayMetrics.density * 40f
+
+        val slideIn = progressBar.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(300)
+            .setStartDelay((index * 120).toLong())
+
+        slideIn.withEndAction {
+            progressBar.alpha = 1f
+            progressBar.translationY = 0f
+            val targetProgress = target.coerceIn(0, progressBar.max)
+            val barAnimator = ObjectAnimator.ofInt(progressBar, "progress", targetProgress)
+            barAnimator.duration = 600L
+            barAnimator.interpolator = DecelerateInterpolator()
+            barAnimator.start()
+        }
+        slideIn.start()
     }
 
     private fun setupListeners() {

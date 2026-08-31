@@ -26,7 +26,7 @@ class IntroActivity : AppCompatActivity() {
         IntroPage(
             R.string.intro_title_2,
             R.string.intro_desc_2,
-            R.drawable.ic_flame
+            R.drawable.ic_coin
         ),
         IntroPage(
             R.string.intro_title_3,
@@ -36,7 +36,22 @@ class IntroActivity : AppCompatActivity() {
         IntroPage(
             R.string.intro_title_4,
             R.string.intro_desc_4,
+            R.drawable.ic_flame
+        ),
+        IntroPage(
+            R.string.intro_title_5,
+            R.string.intro_desc_5,
             R.drawable.ic_report
+        ),
+        IntroPage(
+            R.string.intro_title_6,
+            R.string.intro_desc_6,
+            R.drawable.ic_trophy
+        ),
+        IntroPage(
+            R.string.intro_title_7,
+            R.string.intro_desc_7,
+            R.drawable.ic_bell_game
         )
     )
 

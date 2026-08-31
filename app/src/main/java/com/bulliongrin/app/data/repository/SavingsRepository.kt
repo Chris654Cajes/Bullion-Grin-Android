@@ -31,6 +31,29 @@ class SavingsRepository(private val dao: SavingsDao) {
     suspend fun getRecordsInRange(start: Long, end: Long): List<SavingsRecord> =
         dao.getRecordsInRangeSync(start, end)
 
+    /**
+     * Re-evaluates the full set of unlocked achievements against the current database
+     * state (record count + live stats) and persists any change.
+     *
+     * This runs lazily (e.g. when opening the Achievements screen) so players who already
+     * have records or XP ahead of the stored achievement string get their badges corrected
+     * without needing to make a brand-new deposit.
+     */
+    suspend fun reconcileAchievements(): Set<String> {
+        val stats = dao.getUserStatsSync() ?: UserStats()
+        val totalDeposits = dao.getRecordCountSync()
+        val previouslyUnlocked = stats.achievements
+            .split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+        val evaluated = AchievementCatalog.evaluate(previouslyUnlocked, stats, totalDeposits)
+        if (evaluated != previouslyUnlocked) {
+            dao.insertOrUpdateStats(stats.copy(achievements = evaluated.joinToString(",")))
+        }
+        return evaluated
+    }
+
     private suspend fun updateUserStats(amount: Double): DepositResult {
         val currentStats = dao.getUserStatsSync() ?: UserStats()
 

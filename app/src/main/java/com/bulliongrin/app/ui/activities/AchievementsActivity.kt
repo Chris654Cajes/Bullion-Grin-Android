@@ -22,14 +22,19 @@ class AchievementsActivity : AppCompatActivity() {
         binding.rvAchievements.layoutManager = GridLayoutManager(this, 3)
         binding.btnBack.setOnClickListener { finish() }
 
-        viewModel.userStats.observe(this) { stats ->
-            val unlocked = stats?.achievements
-                ?.split(",")
-                ?.map { it.trim() }
-                ?.filter { it.isNotEmpty() }
-                ?.toSet()
-                ?: emptySet()
-            binding.rvAchievements.adapter = AchievementAdapter(AchievementCatalog.all(), unlocked)
+        viewModel.unlockedAchievements.observe(this) { unlocked ->
+            binding.rvAchievements.adapter = AchievementAdapter(
+                AchievementCatalog.all(),
+                unlocked ?: emptySet(),
+            )
+        }
+
+        // Recompute badges from live data so existing records/XP are reflected even if the
+        // saved achievement string is stale (e.g. records added before this feature shipped).
+        viewModel.loadAchievements()
+
+        viewModel.userStats.observe(this) {
+            viewModel.loadAchievements()
         }
     }
 }

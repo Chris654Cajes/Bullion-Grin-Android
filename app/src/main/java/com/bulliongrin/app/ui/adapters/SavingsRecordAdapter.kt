@@ -22,6 +22,7 @@ class SavingsRecordAdapter : ListAdapter<SavingsRecord, SavingsRecordAdapter.Vie
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.bind(getItem(position))
+        holder.animateIn(position)
     }
 
     class ViewHolder(private val binding: ItemRecordBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -39,6 +40,16 @@ class SavingsRecordAdapter : ListAdapter<SavingsRecord, SavingsRecordAdapter.Vie
             } else {
                 binding.tvNote.visibility = View.GONE
             }
+        }
+
+        /** Fades each record in with a slight stagger for a smooth reveal, without shifting items down. */
+        fun animateIn(position: Int) {
+            itemView.alpha = 0f
+            itemView.animate()
+                .alpha(1f)
+                .setDuration(300)
+                .setStartDelay((position * 60).toLong())
+                .start()
         }
     }
 

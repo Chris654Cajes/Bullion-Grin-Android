@@ -23,6 +23,9 @@ class SavingsViewModel(application: Application) : AndroidViewModel(application)
     private val _depositEvent = MutableLiveData<Event<DepositResult>>()
     val depositEvent: LiveData<Event<DepositResult>> = _depositEvent
 
+    private val _unlockedAchievements = MutableLiveData<Set<String>>()
+    val unlockedAchievements: LiveData<Set<String>> = _unlockedAchievements
+
     init {
         val dao = AppDatabase.getDatabase(application).savingsDao()
         repository = SavingsRepository(dao)
@@ -41,6 +44,13 @@ class SavingsViewModel(application: Application) : AndroidViewModel(application)
             )
             val result = repository.insertRecord(record)
             _depositEvent.value = Event(result)
+        }
+    }
+
+    /** Re-evaluates achievements against the current DB state and exposes the unlocked set. */
+    fun loadAchievements() {
+        viewModelScope.launch {
+            _unlockedAchievements.value = repository.reconcileAchievements()
         }
     }
 }

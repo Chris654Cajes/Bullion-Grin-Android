@@ -12,6 +12,7 @@ import android.view.Window
 import android.widget.GridLayout
 import android.widget.TextView
 import com.bulliongrin.app.R
+import com.bulliongrin.app.utils.InsetsUtils
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -45,6 +46,7 @@ class GameCalendarDialog private constructor(
             (activity.resources.displayMetrics.widthPixels * 0.92).toInt(),
             ViewGroup.LayoutParams.WRAP_CONTENT,
         )
+        InsetsUtils.applySystemBarInsetsToDialog(dialog)
 
         gridDays = view.findViewById(R.id.gridDays)
         tvMonthYear = view.findViewById(R.id.tvMonthYear)

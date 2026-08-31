@@ -8,12 +8,12 @@
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_intro_help.xml"
     },
     {
-        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_calendar_day_range.xml.flat",
-        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_calendar_day_range.xml"
-    },
-    {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_premium_card.xml.flat",
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_premium_card.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_calendar_day_range.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_calendar_day_range.xml"
     },
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_dialog_level_up.xml.flat",
@@ -24,16 +24,16 @@
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_badge_locked.xml"
     },
     {
-        "merged": "com.bulliongrin.app-debug-45:/layout_activity_settings.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_settings.xml"
-    },
-    {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_gold_gradient.xml.flat",
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_gold_gradient.xml"
     },
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\color_chip_text_color.xml.flat",
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\color\\chip_text_color.xml"
+    },
+    {
+        "merged": "com.bulliongrin.app-debug-45:/layout_item_achievement.xml.flat",
+        "source": "com.bulliongrin.app-main-47:/layout/item_achievement.xml"
     },
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_calendar_day_today.xml.flat",
@@ -66,14 +66,6 @@
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_bg_indicator_selector.xml.flat",
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\bg_indicator_selector.xml"
-    },
-    {
-        "merged": "com.bulliongrin.app-debug-45:/layout_activity_add_contribution.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/activity_add_contribution.xml"
-    },
-    {
-        "merged": "com.bulliongrin.app-debug-45:/layout_item_dropdown.xml.flat",
-        "source": "com.bulliongrin.app-main-47:/layout/item_dropdown.xml"
     },
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_item_intro_page.xml.flat",
@@ -138,6 +130,10 @@
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\drawable_ic_coin.xml.flat",
         "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\drawable\\ic_coin.xml"
+    },
+    {
+        "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_item_dropdown.xml.flat",
+        "source": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-main-47:\\layout\\item_dropdown.xml"
     },
     {
         "merged": "D:\\.gradle\\daemon\\8.6\\com.bulliongrin.app-debug-45:\\layout_activity_settings.xml.flat",

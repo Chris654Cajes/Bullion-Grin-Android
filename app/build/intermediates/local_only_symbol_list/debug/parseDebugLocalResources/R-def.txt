@@ -230,10 +230,16 @@ string intro_desc_1
 string intro_desc_2
 string intro_desc_3
 string intro_desc_4
+string intro_desc_5
+string intro_desc_6
+string intro_desc_7
 string intro_title_1
 string intro_title_2
 string intro_title_3
 string intro_title_4
+string intro_title_5
+string intro_title_6
+string intro_title_7
 string keep_grinding
 string level_format
 string level_number_format

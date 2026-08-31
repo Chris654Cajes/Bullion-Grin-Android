@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bulliongrin.app.R
 import com.bulliongrin.app.data.database.AppDatabase
 import com.bulliongrin.app.data.repository.SavingsRepository
+import com.bulliongrin.app.utils.InsetsUtils
 import com.bulliongrin.app.utils.PdfReportGenerator
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -27,6 +28,7 @@ object ReportOptionsDialog {
         val view = LayoutInflater.from(activity).inflate(R.layout.dialog_report_options, null)
         dialog.setContentView(view)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        InsetsUtils.applySystemBarInsetsToDialog(dialog)
 
         val chipGroup = view.findViewById<com.google.android.material.chip.ChipGroup>(R.id.cgReportPeriod)
         val generateBtn = view.findViewById<android.widget.Button>(R.id.btnGenerateReport)

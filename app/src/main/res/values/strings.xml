@@ -76,13 +76,19 @@
 
     <!-- Intro / Tutorial -->
     <string name="intro_title_1">Welcome to Bullion Grin</string>
-    <string name="intro_desc_1">Your journey to financial mastery starts here. Track your savings and watch your wealth grow.</string>
-    <string name="intro_title_2">Level Up Your Savings</string>
-    <string name="intro_desc_2">Earn XP for every deposit. Unlock ranks and achievements as you build your vault.</string>
-    <string name="intro_title_3">Daily Quests</string>
-    <string name="intro_desc_3">Complete quests to accelerate your progress. Stay consistent and keep your streak alive!</string>
-    <string name="intro_title_4">Vault Records</string>
-    <string name="intro_desc_4">Analyze your saving habits with detailed records and filtering options.</string>
+    <string name="intro_desc_1">Your journey to financial mastery starts here. This quick tour shows you every screen so you can start building wealth right away.</string>
+    <string name="intro_title_2">Your Vault Dashboard</string>
+    <string name="intro_desc_2">The home screen shows your total vault balance, current save streak, wealth XP, level and rank. Tap the trophy to open Achievements or the gear icon for Settings.</string>
+    <string name="intro_title_3">Deposit Bullion</string>
+    <string name="intro_desc_3">Tap DEPOSIT BULLION to log a contribution. Enter the amount, pick a frequency (Daily, Weekly, Monthly, Quarterly, Annually) and add an optional note. Each deposit earns you XP.</string>
+    <string name="intro_title_4">Quests &amp; Leveling</string>
+    <string name="intro_desc_4">Complete Daily, Weekly and Monthly quests to stay consistent. Every 100 XP levels you up and unlocks a new rank, from Copper Novice to Legendary Grinmaster.</string>
+    <string name="intro_title_5">Vault Records</string>
+    <string name="intro_desc_5">VIEW VAULT RECORDS shows every deposit. Filter by frequency chips or tap the calendar to filter by a single date or a full date range.</string>
+    <string name="intro_title_6">Achievements</string>
+    <string name="intro_desc_6">Unlock badges by hitting milestones: first deposit, streaks, deposit counts, savings totals and levels. Grow your vault and collect them all!</string>
+    <string name="intro_title_7">Settings &amp; Reports</string>
+    <string name="intro_desc_7">Change your currency, enable daily deposit reminders, schedule progress summaries and export PDF reports of your savings activity any time.</string>
     <string name="get_started">GET STARTED</string>
     <string name="next">NEXT</string>
     <string name="skip">SKIP</string>

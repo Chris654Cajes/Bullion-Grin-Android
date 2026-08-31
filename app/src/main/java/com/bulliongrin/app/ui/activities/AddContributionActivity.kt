@@ -7,7 +7,10 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.bulliongrin.app.databinding.ActivityAddContributionBinding
 import com.bulliongrin.app.R
+import com.bulliongrin.app.utils.CurrencyUtils
 import com.bulliongrin.app.viewmodel.SavingsViewModel
+import java.util.Currency
+import java.util.Locale
 
 class AddContributionActivity : AppCompatActivity() {
 
@@ -20,7 +23,13 @@ class AddContributionActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupDropdown()
+        setupCurrencyPrefix()
         setupListeners()
+    }
+
+    private fun setupCurrencyPrefix() {
+        val code = CurrencyUtils.getSelectedCurrencyCode(this)
+        binding.tilAmount.prefixText = Currency.getInstance(code).getSymbol(Locale.getDefault())
     }
 
     private fun setupDropdown() {
